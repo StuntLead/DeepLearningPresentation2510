@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corn Leaf Disease Classification - Presentation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Decoration -->
+    <div class="bg-decoration"></div>
+
+    <div class="slide-container" id="slideContainer">
+        
+        <!-- Slide 1: Cover -->
+        <div class="slide cover active">
+            <div class="cover-content">
+                <span class="badge mb-6 text-xl">Final Project Report</span>
+                <h1 class="text-7xl font-extrabold mb-8 leading-tight">Corn Leaf Disease Classification<br><span class="text-green-200">using Deep Learning</span></h1>
+                
+                <div class="mt-12 p-10 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 inline-block">
+                    <h2 class="text-3xl font-bold mb-6 text-green-100 uppercase tracking-wider">Tim Peneliti</h2>
+                    <div class="flex gap-16 text-left">
+                        <div>
+                            <p class="text-4xl font-bold mb-2">Fernando Darren</p>
+                            <p class="text-2xl opacity-80 font-mono">2702251251</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold mb-2">Rizal</p>
+                            <p class="text-2xl opacity-80 font-mono">2702344936</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Latar Belakang -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-seedling"></i></div>
+                <h2 class="slide-title">Latar Belakang</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul class="feature-list big-text">
+                        <li>
+                            <strong>Masalah Global</strong>
+                            <p>Penyakit daun jagung adalah ancaman utama ketahanan pangan yang menurunkan hasil panen secara signifikan.</p>
+                        </li>
+                        <li>
+                            <strong>Keterbatasan Manual</strong>
+                            <p>Identifikasi visual membutuhkan pakar, memakan waktu, dan rentan subjektivitas (human error).</p>
+                        </li>
+                        <li class="highlight">
+                            <strong>Solusi AI</strong>
+                            <p><em>Deep Learning</em> menawarkan otomatisasi diagnosis berbasis citra yang cepat, konsisten, dan dapat diakses via aplikasi.</p>
+                        </li>
+                    </ul>
+                </div>
+               
+            </div>
+        </div>
+
+        <!-- Slide 3: Rumusan Masalah -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-question"></i></div>
+                <h2 class="slide-title">Rumusan Masalah</h2>
+            </div>
+            <div class="content-wrapper items-center justify-center">
+                <div class="w-full max-w-6xl grid gap-8">
+                    <div class="card-question">
+                        <div class="q-number">01</div>
+                        <div class="q-text">Bagaimana mengklasifikasikan penyakit daun jagung secara <strong>otomatis & akurat</strong> hanya dari citra digital?</div>
+                    </div>
+                    <div class="card-question">
+                        <div class="q-number">02</div>
+                        <div class="q-text">Arsitektur mana (YOLO vs ResNet) yang memberikan <strong>trade-off terbaik</strong> antara akurasi & kecepatan?</div>
+                    </div>
+                    <div class="card-question">
+                        <div class="q-number">03</div>
+                        <div class="q-text">Bagaimana model dapat di-deploy ke dalam <strong>aplikasi web</strong> yang mudah digunakan petani?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Tujuan Penelitian -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-bullseye"></i></div>
+                <h2 class="slide-title">Tujuan Penelitian</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content flex flex-col justify-center">
+                    <div class="space-y-10">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 mt-2 mr-6 text-4xl"></i>
+                            <span class="text-3xl leading-relaxed text-gray-800">Mengembangkan sistem klasifikasi penyakit daun jagung berbasis <strong>Deep Learning</strong>.</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 mt-2 mr-6 text-4xl"></i>
+                            <div class="w-full">
+                                <span class="text-3xl leading-relaxed text-gray-800">Membandingkan performa arsitektur model:</span>
+                                <div class="flex gap-4 mt-6 flex-wrap">
+                                    <span class="tag tag-blue text-2xl px-6 py-3">YOLOv8 Nano</span>
+                                    <span class="tag tag-purple text-2xl px-6 py-3">YOLOv8 Small</span>
+                                    <span class="tag tag-orange text-2xl px-6 py-3">ResNet18</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 mt-2 mr-6 text-4xl"></i>
+                            <span class="text-3xl leading-relaxed text-gray-800">Membangun aplikasi web <strong>Corn Doctor</strong> untuk demonstrasi inferensi.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-content bg-transparent border-0 shadow-none">
+                   <div class="flex justify-center items-center h-full opacity-10">
+                       <i class="fas fa-bullseye text-green-900 text-[20rem]"></i>
+                   </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Ruang Lingkup -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-border-all"></i></div>
+                <h2 class="slide-title">Ruang Lingkup</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <h3 class="font-bold text-3xl mb-4 text-gray-800">Dataset & Task</h3>
+                    <p class="mb-8 text-2xl text-gray-600">Dataset publik Kaggle. Fokus pada <strong>Image Classification</strong>.</p>
+                    
+                    <h3 class="font-bold text-3xl mb-6 text-gray-800">Target Kelas (4 Kategori)</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="class-card text-2xl p-6">
+                            <div class="w-6 h-6 rounded-full bg-yellow-600 mr-4"></div> Blight
+                        </div>
+                        <div class="class-card text-2xl p-6">
+                            <div class="w-6 h-6 rounded-full bg-red-600 mr-4"></div> Common Rust
+                        </div>
+                        <div class="class-card text-2xl p-6">
+                            <div class="w-6 h-6 rounded-full bg-gray-600 mr-4"></div> Gray Leaf Spot
+                        </div>
+                        <div class="class-card active text-2xl p-6">
+                            <div class="w-6 h-6 rounded-full bg-green-500 mr-4"></div> Healthy
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+
+        <!-- Slide 6: Dataset -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-database"></i></div>
+                <h2 class="slide-title">Dataset Overview</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <div class="stat-grid mb-8">
+                        <div class="stat-item p-6">
+                            <div class="stat-val text-6xl">4.188</div>
+                            <div class="stat-label text-xl">Total Citra</div>
+                        </div>
+                        <div class="stat-item p-6">
+                            <div class="stat-val text-6xl">JPG</div>
+                            <div class="stat-label text-xl">Format RGB</div>
+                        </div>
+                        <div class="stat-item p-6">
+                            <div class="stat-val text-6xl">Kaggle</div>
+                            <div class="stat-label text-xl">Sumber Data</div>
+                        </div>
+                    </div>
+                    <p class="text-2xl text-gray-600 leading-relaxed">
+                        Dataset ini bersifat <em>open-source</em> dan memiliki variasi visual yang cukup beragam (pencahayaan, latar belakang), menjadikannya ideal untuk menguji robust-nya model.
+                    </p>
+                </div>
+                <div class="image-content">
+                    <!-- GANTI SRC GAMBAR DI SINI -->
+                    <img src="rawdataset.png" alt="Dataset Grid">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: EDA -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-search-plus"></i></div>
+                <h2 class="slide-title">Eksplorasi Data (EDA)</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul class="feature-list big-text">
+                        <li>
+                            <strong>Distribusi Kelas Seimbang</strong>
+                            <p>Jumlah data antar kelas relatif sama, mengurangi risiko bias model.</p>
+                        </li>
+                        <li>
+                            <strong>Variasi Resolusi Ekstrem</strong>
+                            <p>Min: <code>256×194</code> | Max: <code>4000×5184</code>. Preprocessing resize sangat krusial.</p>
+                        </li>
+                        <li>
+                            <strong>Aspect Ratio</strong>
+                            <p>Mayoritas citra memiliki rasio mendekati 1:1 (Persegi).</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <!-- GANTI SRC GAMBAR DI SINI -->
+                    <img src="pembagiandata.png" alt="Histogram">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Model -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-network-wired"></i></div>
+                <h2 class="slide-title">Arsitektur Model</h2>
+            </div>
+            <div class="flex-1 flex items-center justify-center">
+                <div class="grid grid-cols-3 gap-10 w-full">
+                    <div class="model-card bg-blue-50 border-blue-200">
+                        <div class="icon text-blue-600 text-6xl mb-6"><i class="fas fa-bolt"></i></div>
+                        <h3 class="text-3xl mb-2">YOLOv8 Nano</h3>
+                        <p class="subtitle text-xl mb-4">Speed-Oriented</p>
+                        <p class="desc text-xl">Varian paling ringan. Dirancang untuk efisiensi komputasi dan kecepatan inferensi (Real-time).</p>
+                    </div>
+                    <div class="model-card bg-purple-50 border-purple-200 scale-105 shadow-2xl ring-4 ring-purple-400">
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-purple-600 text-white px-6 py-2 rounded-full text-lg font-bold">Main Model</div>
+                        <div class="icon text-purple-600 text-6xl mb-6"><i class="fas fa-brain"></i></div>
+                        <h3 class="text-3xl mb-2">YOLOv8 Small</h3>
+                        <p class="subtitle text-xl mb-4">Balanced</p>
+                        <p class="desc text-xl">Lebih dalam dari Nano. Memberikan keseimbangan terbaik antara akurasi tinggi dan kecepatan.</p>
+                    </div>
+                    <div class="model-card bg-orange-50 border-orange-200">
+                        <div class="icon text-orange-600 text-6xl mb-6"><i class="fas fa-history"></i></div>
+                        <h3 class="text-3xl mb-2">ResNet18</h3>
+                        <p class="subtitle text-xl mb-4">Classic Baseline</p>
+                        <p class="desc text-xl">CNN dengan Residual Connections. Digunakan sebagai standar pembanding (Benchmark).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: YOLOv8 Nano Detail -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box text-blue-600 bg-blue-100"><i class="fas fa-bolt"></i></div>
+                <h2 class="slide-title">Detail: YOLOv8 Nano</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul class="feature-list big-text">
+                        <li><strong>Lightweight:</strong> Parameter sangat sedikit, model file kecil.</li>
+                        <li><strong>Target:</strong> Edge devices (HP, IoT, Raspberry Pi).</li>
+                        <li><strong>Arsitektur:</strong> Menggunakan modul <em>C2f</em> untuk ekstraksi fitur yang efisien namun tetap kaya informasi.</li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <!-- GANTI SRC GAMBAR DI SINI -->
+                    <img src="Yolonano.png" alt="YOLOv8n Architecture">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: YOLOv8 Small Detail -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box text-purple-600 bg-purple-100"><i class="fas fa-brain"></i></div>
+                <h2 class="slide-title">Detail: YOLOv8 Small</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul class="feature-list big-text">
+                        <li><strong>Higher Capacity:</strong> Jumlah channel dan layer lebih banyak dibanding Nano.</li>
+                        <li><strong>Feature Representation:</strong> Mampu menangkap detail pola penyakit yang lebih halus/kompleks.</li>
+                        <li class="highlight">Dipilih sebagai model final untuk aplikasi web.</li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <!-- GANTI SRC GAMBAR DI SINI -->
+                    <img src="Yolosmall.png" alt="YOLOv8s Architecture">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: ResNet18 Detail -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box text-orange-600 bg-orange-100"><i class="fas fa-layer-group"></i></div>
+                <h2 class="slide-title">Detail: ResNet18</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <p class="text-2xl mb-6">Arsitektur klasik yang mengatasi masalah <em>vanishing gradient</em> dengan <strong>Skip Connections</strong>.</p>
+                    
+                    <div class="bg-orange-50 p-8 rounded-2xl border border-orange-200">
+                        <h3 class="font-bold text-2xl text-orange-800 mb-4">Dua Skenario Uji:</h3>
+                        <ol class="list-decimal pl-6 space-y-4 text-orange-900 text-xl">
+                            <li>
+                                <strong>Feature Extraction:</strong> Membekukan (freeze) backbone pre-trained ImageNet, hanya melatih layer klasifikasi akhir.
+                            </li>
+                            <li>
+                                <strong>Fine-Tuning:</strong> Membuka (unfreeze) sebagian layer backbone untuk dilatih ulang agar spesifik mengenali jagung.
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="image-content">
+                    <!-- GANTI SRC GAMBAR DI SINI -->
+                    <img src="resnet.png" alt="ResNet18 Architecture">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Skenario Pelatihan -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-cogs"></i></div>
+                <h2 class="slide-title">Konfigurasi Pelatihan</h2>
+            </div>
+            <div class="grid grid-cols-2 gap-12 mt-4 h-full">
+                <div class="config-card flex flex-col justify-center">
+                    <h3 class="card-head text-3xl mb-8">Pembagian Data</h3>
+                    <div class="flex items-end gap-2 mb-6 h-20 w-full">
+                        <div class="w-[70%] bg-green-600 h-full rounded-lg flex items-center justify-center text-white text-2xl font-bold shadow-lg">Train 70%</div>
+                        <div class="w-[15%] bg-blue-500 h-[60%] rounded-lg flex items-center justify-center text-white text-xl font-bold shadow-lg">Val 15%</div>
+                        <div class="w-[15%] bg-orange-500 h-[60%] rounded-lg flex items-center justify-center text-white text-xl font-bold shadow-lg">Test 15%</div>
+                    </div>
+                    <ul class="space-y-4 text-gray-600 text-2xl">
+                        <li>• Stratified Split (proporsi kelas terjaga)</li>
+                        <li>• Random Seed fix untuk reprodusibilitas</li>
+                    </ul>
+                </div>
+                <div class="config-card flex flex-col justify-center">
+                    <h3 class="card-head text-3xl mb-8">Hyperparameters</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="param-box p-6 bg-gray-50 rounded-xl border border-gray-200 text-center">
+                            <div class="lbl text-xl text-gray-500 mb-2">Batch Size</div>
+                            <div class="val text-6xl font-extrabold text-gray-800">32</div>
+                        </div>
+                        <div class="param-box p-6 bg-gray-50 rounded-xl border border-gray-200 text-center">
+                            <div class="lbl text-xl text-gray-500 mb-2">Epochs</div>
+                            <div class="val text-6xl font-extrabold text-gray-800">10</div>
+                        </div>
+                        <div class="param-box p-6 bg-gray-50 rounded-xl border border-gray-200 text-center">
+                            <div class="lbl text-xl text-gray-500 mb-2">Optimizer</div>
+                            <div class="val text-4xl font-bold text-gray-800 mt-2">Adam</div>
+                        </div>
+                        <div class="param-box p-6 bg-gray-50 rounded-xl border border-gray-200 text-center">
+                            <div class="lbl text-xl text-gray-500 mb-2">Learning Rate</div>
+                            <div class="val text-4xl font-bold text-gray-800 mt-2">0.001</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Metrik Evaluasi -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-ruler-combined"></i></div>
+                <h2 class="slide-title">Metrik Evaluasi</h2>
+            </div>
+            <div class="content-wrapper items-center justify-center">
+                <div class="grid grid-cols-3 gap-8 w-full max-w-7xl">
+                    <div class="metric-card p-10 bg-white border-2 border-green-100 rounded-2xl shadow-xl hover:scale-105 transition-transform">
+                        <div class="mc-icon text-green-500 text-7xl mb-6"><i class="fas fa-bullseye"></i></div>
+                        <h3 class="text-4xl font-bold mb-4 text-gray-800">Akurasi</h3>
+                        <p class="text-2xl text-gray-600 leading-normal">Top-1 & Top-5 Accuracy. Mengukur seberapa sering model benar secara umum.</p>
+                    </div>
+                    <div class="metric-card p-10 bg-white border-2 border-blue-100 rounded-2xl shadow-xl hover:scale-105 transition-transform">
+                        <div class="mc-icon text-blue-500 text-7xl mb-6"><i class="fas fa-balance-scale-right"></i></div>
+                        <h3 class="text-4xl font-bold mb-4 text-gray-800">Kualitas Kelas</h3>
+                        <p class="text-2xl text-gray-600 leading-normal">Precision, Recall, F1-Score. Memastikan model tidak bias ke kelas tertentu.</p>
+                    </div>
+                    <div class="metric-card p-10 bg-white border-2 border-red-100 rounded-2xl shadow-xl hover:scale-105 transition-transform">
+                        <div class="mc-icon text-red-500 text-7xl mb-6"><i class="fas fa-stopwatch"></i></div>
+                        <h3 class="text-4xl font-bold mb-4 text-gray-800">Efisiensi</h3>
+                        <p class="text-2xl text-gray-600 leading-normal">Inference Speed (ms). Kunci untuk UX aplikasi yang responsif.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Hasil Nano -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-poll"></i></div>
+                <h2 class="slide-title">Hasil: YOLOv8 Nano</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <div class="result-highlight bg-blue-50 border-blue-200">
+                        <div class="rh-val text-8xl">96.35%</div>
+                        <div class="rh-label text-2xl">Top-1 Accuracy</div>
+                    </div>
+                    <ul class="feature-list big-text mt-8">
+                        <li><strong>Ultra Fast:</strong> Inferensi hanya ~6ms.</li>
+                        <li><strong>Top-5 Accuracy:</strong> Sempurna di 100%.</li>
+                    </ul>
+                </div>
+                <div class="image-content block bg-white p-6 shadow-sm">
+                     <table class="custom-table text-2xl">
+                         <thead>
+                             <tr>
+                                 <th>Model Variant</th>
+                                 <th>Top-1 Acc</th>
+                                 <th>Time (ms)</th>
+                             </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                 <td>YOLOv8n-Original</td>
+                                 <td class="font-bold text-green-600">96.35%</td>
+                                 <td>6.60</td>
+                             </tr>
+                             <tr>
+                                 <td>YOLOv8n-Enhanced</td>
+                                 <td>96.35%</td>
+                                 <td>6.90</td>
+                             </tr>
+                             <tr>
+                                 <td>YOLOv8n-Modified</td>
+                                 <td>95.71%</td>
+                                 <td>11.59</td>
+                             </tr>
+                         </tbody>
+                     </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Hasil Small -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-poll"></i></div>
+                <h2 class="slide-title">Hasil: YOLOv8 Small</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <div class="result-highlight bg-green-50 border-green-200">
+                        <div class="rh-val text-green-700 text-8xl">96.67%</div>
+                        <div class="rh-label text-2xl">Highest Accuracy</div>
+                    </div>
+                    <ul class="feature-list big-text mt-8">
+                        <li><strong>Best Model:</strong> Varian Original paling akurat.</li>
+                        <li><strong>Kecepatan:</strong> ~12ms (Sangat cepat).</li>
+                    </ul>
+                </div>
+                <div class="image-content block bg-white p-6 shadow-sm">
+                    <table class="custom-table text-2xl">
+                        <thead>
+                            <tr>
+                                <th>Model Variant</th>
+                                <th>Top-1 Acc</th>
+                                <th>Time (ms)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-green-100/50 font-bold">
+                                <td>YOLOv8s-Original <i class="fas fa-crown text-yellow-500 ml-1"></i></td>
+                                <td class="text-green-700">96.67%</td>
+                                <td>12.7</td>
+                            </tr>
+                            <tr>
+                                <td>YOLOv8s-Enhanced</td>
+                                <td>95.71%</td>
+                                <td>11.8</td>
+                            </tr>
+                            <tr>
+                                <td>YOLOv8s-Modified</td>
+                                <td>96.35%</td>
+                                <td>23.6</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Hasil ResNet -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-poll"></i></div>
+                <h2 class="slide-title">Hasil: ResNet18</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul class="feature-list big-text">
+                        <li>
+                            <strong>Feature Extraction (88.89%):</strong>
+                            <p>Fitur generik ImageNet belum cukup spesifik.</p>
+                        </li>
+                        <li>
+                            <strong>Fine-Tuning (92.06%):</strong>
+                            <p>Peningkatan signifikan, namun masih dibawah YOLOv8.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="image-content block bg-white p-6 shadow-sm">
+                    <table class="custom-table text-2xl">
+                        <thead>
+                            <tr>
+                                <th>Metode</th>
+                                <th>Test Acc</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Baseline CNN</td>
+                                <td>83.33%</td>
+                                <td class="text-red-500">Underperforming</td>
+                            </tr>
+                            <tr>
+                                <td>ResNet18 (Feat. Ext)</td>
+                                <td>88.89%</td>
+                                <td class="text-yellow-600">Decent</td>
+                            </tr>
+                            <tr>
+                                <td>ResNet18 (Fine-Tuned)</td>
+                                <td>92.06%</td>
+                                <td class="text-green-600">Good</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Summary -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-trophy"></i></div>
+                <h2 class="slide-title">Rangkuman Perbandingan</h2>
+            </div>
+            <div class="flex items-center justify-center h-full">
+                <div class="grid grid-cols-3 gap-8 w-full max-w-7xl">
+                    <!-- Card 1 -->
+                    <div class="summary-card p-8">
+                        <h3 class="text-blue-600 text-3xl mb-4">YOLOv8 Nano</h3>
+                        <div class="big-stat text-6xl mb-2">96.35%</div>
+                        <div class="sub-stat text-xl">Acc</div>
+                        <div class="divider"></div>
+                        <div class="big-stat text-6xl mb-2">6.6ms</div>
+                        <div class="sub-stat text-xl">Speed</div>
+                        <div class="badge-row mt-4">
+                            <span class="badge badge-blue text-lg px-4 py-2">Tercepat</span>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="summary-card winner p-8 transform scale-110">
+                        <div class="winner-label text-xl p-2"><i class="fas fa-star"></i> WINNER</div>
+                        <h3 class="text-green-600 text-4xl mb-4 font-bold">YOLOv8 Small</h3>
+                        <div class="big-stat text-7xl mb-2">96.67%</div>
+                        <div class="sub-stat text-xl">Acc</div>
+                        <div class="divider"></div>
+                        <div class="big-stat text-7xl mb-2">12.7ms</div>
+                        <div class="sub-stat text-xl">Speed</div>
+                        <div class="badge-row mt-6 gap-3">
+                            <span class="badge badge-green text-lg px-4 py-2">Paling Akurat</span>
+                            <span class="badge badge-green text-lg px-4 py-2">Deploy Choice</span>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="summary-card p-8">
+                        <h3 class="text-orange-600 text-3xl mb-4">ResNet18 (FT)</h3>
+                        <div class="big-stat text-6xl mb-2">92.06%</div>
+                        <div class="sub-stat text-xl">Acc</div>
+                        <div class="divider"></div>
+                        <div class="big-stat text-5xl mb-2">Slower</div>
+                        <div class="sub-stat text-xl">Speed</div>
+                        <div class="badge-row mt-4">
+                            <span class="badge badge-gray text-lg px-4 py-2">Baseline Stabil</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Visualisasi -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                <h2 class="slide-title">Visualisasi Training</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul class="feature-list big-text">
+                        <li>
+                            <strong>Konvergensi Stabil:</strong>
+                            <p>Kurva akurasi menunjukkan model belajar dengan cepat.</p>
+                        </li>
+                        <li>
+                            <strong>No Overfitting:</strong>
+                            <p>Training dan Validation Loss turun beriringan.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <!-- GANTI SRC GAMBAR DI SINI -->
+                    <img src="yolov8s_training_curves.png" alt="Training Graphs">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 19: Deployment -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-rocket"></i></div>
+                <h2 class="slide-title">Deployment: Corn Doctor</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <p class="text-2xl mb-6">Aplikasi web interaktif untuk petani.</p>
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-white rounded-xl shadow flex items-center justify-center mr-6 text-red-500 text-4xl"><i class="fab fa-python"></i></div>
+                            <div>
+                                <p class="font-bold text-2xl">Tech Stack</p>
+                                <p class="text-gray-600 text-xl">Python + Streamlit</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-white rounded-xl shadow flex items-center justify-center mr-6 text-green-600 text-4xl"><i class="fas fa-robot"></i></div>
+                            <div>
+                                <p class="font-bold text-2xl">Model Engine</p>
+                                <p class="text-gray-600 text-xl">YOLOv8 Small</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-content">
+                    <!-- GANTI SRC GAMBAR DI SINI -->
+                    <img src="ssstreamlit.png" alt="Screenshot App">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 20: Alur Kerja (DIUBAH MENJADI GAMBAR FULL) -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-sync-alt"></i></div>
+                <h2 class="slide-title">Alur Kerja Sistem</h2>
+            </div>
+            <div class="content-wrapper justify-center items-center">
+                 <div class="image-content w-full h-full" style="border:none; background: transparent; box-shadow: none;">
+                     <!-- GANTI SRC GAMBAR DI SINI -->
+                     <!-- Ini adalah placeholder tunggal untuk diagram alur kerja -->
+                     <img src="alur.png" alt="System Workflow Diagram" class="w-full h-full object-contain">
+                 </div>
+            </div>
+        </div>
+
+        <!-- Slide 21: Refleksi -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-lightbulb"></i></div>
+                <h2 class="slide-title">Refleksi & Insight</h2>
+            </div>
+            <div class="content-wrapper justify-center">
+                <div class="grid grid-cols-1 gap-8 w-full max-w-5xl">
+                    <div class="reflection-card border-l-8 border-green-500 p-8">
+                        <h3 class="text-green-700 text-3xl mb-2"><i class="fas fa-check mr-4"></i>Efektivitas CNN Modern</h3>
+                        <p class="text-2xl text-gray-700">YOLOv8 membuktikan ekstraksi fitur manual sudah tidak diperlukan.</p>
+                    </div>
+                    <div class="reflection-card border-l-8 border-blue-500 p-8">
+                        <h3 class="text-blue-700 text-3xl mb-2"><i class="fas fa-database mr-4"></i>Data adalah Kunci</h3>
+                        <p class="text-2xl text-gray-700">Augmentasi data sangat berdampak pada generalisasi model.</p>
+                    </div>
+                    <div class="reflection-card border-l-8 border-yellow-500 p-8">
+                        <h3 class="text-yellow-700 text-3xl mb-2"><i class="fas fa-balance-scale mr-4"></i>Trade-off Realistis</h3>
+                        <p class="text-2xl text-gray-700">Efisiensi YOLOv8 Small lebih berharga daripada akurasi marginal model raksasa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 22: Kendala & Pembelajaran -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="icon-box"><i class="fas fa-exclamation-circle"></i></div>
+                <h2 class="slide-title">Kendala & Pembelajaran</h2>
+            </div>
+            <div class="grid grid-cols-2 gap-10 h-full items-center mt-2 px-8">
+                <!-- Kendala Card -->
+                <div class="relative bg-white/60 backdrop-blur-sm border-l-8 border-red-500 rounded-r-2xl shadow-xl p-10 h-full flex flex-col hover:bg-white transition-colors">
+                    <div class="absolute -top-8 -right-8 w-24 h-24 bg-red-100 rounded-full flex items-center justify-center text-red-500 text-5xl shadow-md">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3 class="text-4xl font-extrabold text-red-700 mb-8 border-b-2 border-red-100 pb-4">Kendala</h3>
+                    <ul class="space-y-6 text-gray-700 text-2xl">
+                        <li class="flex items-start">
+                            <i class="fas fa-times-circle text-red-400 mt-2 mr-4"></i>
+                            <span><strong>Variasi Resolusi:</strong> Gambar input beragam, resize harus hati-hati agar tidak distorsi.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times-circle text-red-400 mt-2 mr-4"></i>
+                            <span><strong>API Versioning:</strong> Perubahan format output library YOLOv8 sempat membingungkan.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times-circle text-red-400 mt-2 mr-4"></i>
+                            <span><strong>Resource:</strong> Training berat butuh GPU mumpuni.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pembelajaran Card -->
+                <div class="relative bg-white/60 backdrop-blur-sm border-l-8 border-blue-500 rounded-r-2xl shadow-xl p-10 h-full flex flex-col hover:bg-white transition-colors">
+                    <div class="absolute -top-8 -right-8 w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center text-blue-500 text-5xl shadow-md">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-4xl font-extrabold text-blue-700 mb-8 border-b-2 border-blue-100 pb-4">Pembelajaran</h3>
+                    <ul class="space-y-6 text-gray-700 text-2xl">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-400 mt-2 mr-4"></i>
+                            <span><strong>Pipeline is King:</strong> Struktur data yang rapi menghemat 80% waktu.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-400 mt-2 mr-4"></i>
+                            <span><strong>End-to-End:</strong> Pengalaman deploy ke Streamlit memberi gambaran utuh siklus AI.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-400 mt-2 mr-4"></i>
+                            <span><strong>Iterasi:</strong> Eksperimen terstruktur adalah kunci model terbaik.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 23: Kesimpulan -->
+        <div class="slide">
+            <div class="slide-header justify-center">
+                <div class="icon-box"><i class="fas fa-flag-checkered"></i></div>
+                <h2 class="slide-title">Kesimpulan</h2>
+            </div>
+            <div class="content-wrapper flex-col justify-center text-center items-center">
+                <div class="w-32 h-32 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-7xl mb-8 shadow-lg animate-pulse">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 class="text-6xl font-extrabold mb-8 text-gray-800">Project Success</h2>
+                
+                <div class="bg-white p-10 rounded-3xl shadow-2xl max-w-4xl border border-gray-100">
+                    <p class="text-4xl leading-relaxed text-gray-700">
+                        Sistem berhasil mengklasifikasikan penyakit daun jagung dengan akurasi tinggi mencapai <strong class="text-green-600">96.67%</strong>.
+                    </p>
+                    <hr class="my-8 border-gray-200">
+                    <p class="text-3xl text-gray-600">
+                        <strong>YOLOv8 Small</strong> terpilih sebagai model final karena keseimbangan performa & kecepatan.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Controls UI -->
+        <div class="controls">
+            <button class="btn-nav" id="prevBtn" title="Previous Slide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="btn-nav" id="nextBtn" title="Next Slide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="slide-info">
+            <span id="slideNumber">1</span> <span class="text-gray-400">/</span> 23
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+    </div>
+
+    <!-- JS Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
